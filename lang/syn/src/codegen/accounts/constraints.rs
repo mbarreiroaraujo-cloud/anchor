@@ -673,6 +673,22 @@ fn generate_constraint_init_group(
                         if owner_program != &#token_program.key() {
                             return Err(anchor_lang::error::Error::from(anchor_lang::error::ErrorCode::ConstraintTokenTokenProgram).with_account_name(#name_str).with_pubkeys((*owner_program, #token_program.key())));
                         }
+                        // Validate that an existing token account has no delegate set,
+                        // preventing an attacker from pre-creating an account with a
+                        // malicious delegate that could drain tokens.
+                        if pa.delegate.is_some() {
+                            return Err(anchor_lang::error::Error::from(anchor_lang::error::ErrorCode::ConstraintTokenDelegate).with_account_name(#name_str));
+                        }
+                        // Validate that an existing token account has no close authority
+                        // set, preventing an attacker from closing the account at will.
+                        if pa.close_authority.is_some() {
+                            return Err(anchor_lang::error::Error::from(anchor_lang::error::ErrorCode::ConstraintTokenCloseAuthority).with_account_name(#name_str));
+                        }
+                        // Validate that an existing token account is not frozen,
+                        // preventing an attacker from locking tokens in the account.
+                        if pa.is_frozen() {
+                            return Err(anchor_lang::error::Error::from(anchor_lang::error::ErrorCode::ConstraintTokenFrozen).with_account_name(#name_str));
+                        }
                     }
                     Ok(pa)
                 }})()?;
@@ -747,6 +763,22 @@ fn generate_constraint_init_group(
 
                         if pa.key() != ::anchor_spl::associated_token::get_associated_token_address_with_program_id(&#owner.key(), &#mint.key(), &#token_program.key()) {
                             return Err(anchor_lang::error::Error::from(anchor_lang::error::ErrorCode::AccountNotAssociatedTokenAccount).with_account_name(#name_str));
+                        }
+                        // Validate that an existing token account has no delegate set,
+                        // preventing an attacker from pre-creating an account with a
+                        // malicious delegate that could drain tokens.
+                        if pa.delegate.is_some() {
+                            return Err(anchor_lang::error::Error::from(anchor_lang::error::ErrorCode::ConstraintTokenDelegate).with_account_name(#name_str));
+                        }
+                        // Validate that an existing token account has no close authority
+                        // set, preventing an attacker from closing the account at will.
+                        if pa.close_authority.is_some() {
+                            return Err(anchor_lang::error::Error::from(anchor_lang::error::ErrorCode::ConstraintTokenCloseAuthority).with_account_name(#name_str));
+                        }
+                        // Validate that an existing token account is not frozen,
+                        // preventing an attacker from locking tokens in the account.
+                        if pa.is_frozen() {
+                            return Err(anchor_lang::error::Error::from(anchor_lang::error::ErrorCode::ConstraintTokenFrozen).with_account_name(#name_str));
                         }
                     }
                     Ok(pa)

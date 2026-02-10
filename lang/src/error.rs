@@ -171,9 +171,18 @@ pub enum ErrorCode {
     /// 2040 - A duplicate mutable account constraint was violated
     #[msg("A duplicate mutable account constraint was violated")]
     ConstraintDuplicateMutableAccount,
+    /// 2041 - A token account must not have a delegate when used with init_if_needed
+    #[msg("A token account must not have a delegate when used with init_if_needed")]
+    ConstraintTokenDelegate,
+    /// 2042 - A token account must not have a close authority when used with init_if_needed
+    #[msg("A token account must not have a close authority when used with init_if_needed")]
+    ConstraintTokenCloseAuthority,
+    /// 2043 - A token account must not be frozen when used with init_if_needed
+    #[msg("A token account must not be frozen when used with init_if_needed")]
+    ConstraintTokenFrozen,
 
     // Signature verification errors
-    /// 2040 - Invalid Ed25519 program id for signature verification
+    /// 2044 - Invalid Ed25519 program id for signature verification
     #[msg("Invalid Ed25519 program id for signature verification")]
     Ed25519InvalidProgram,
     /// 2041 - Invalid Secp256k1 program id for signature verification
